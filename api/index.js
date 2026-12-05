@@ -79,10 +79,14 @@ module.exports = (req, res) => {
 
         // Split first on the raw value so an encoded separator inside a
         // line is not mistaken for a line break, then decode each line.
-        const rawLines = asString(query.lines, 'Hello+World!');
+        const rawQuery = typeof req.url === 'string' ? req.url.split('?')[1] : '';
+        const rawLinesParam = rawQuery && rawQuery.split('&').find((part) => part.split('=')[0] === 'lines');
+        const rawLines = rawLinesParam === undefined || rawLinesParam === ''
+            ? asString(query.lines, 'Hello+World!')
+            : rawLinesParam.slice(rawLinesParam.indexOf('=') + 1);
         let lines = rawLines
             .split(separator)
-            .map((line) => safeDecode(line.replace(/\+/g, ' ')).trim().slice(0, MAX_LINE_LENGTH))
+            .map((line) => Array.from(safeDecode(line.replace(/\+/g, ' ')).trim()).slice(0, MAX_LINE_LENGTH).join(''))
             .filter(Boolean)
             .slice(0, MAX_LINES);
 

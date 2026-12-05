@@ -57,3 +57,6 @@ jobs:
           else
             echo "No api/ directory found. Skipping JavaScript syntax validation."
           fi
+
+      - name: Run API tests
+        run: node --test tests/*.test.js

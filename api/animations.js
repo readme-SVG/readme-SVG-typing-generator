@@ -35,7 +35,8 @@ const getAnimation = (type, opts) => {
 
     // Font is resolved through a fixed allow-list; unknown names fall back
     // to monospace so user input can never reach the style attribute raw.
-    const fontFamily = FONTS[font] || FONTS.monospace;
+    const fontFamily = Object.prototype.hasOwnProperty.call(FONTS, font)
+        ? FONTS[font] : FONTS.monospace;
     const textColor = `#${color}`;
     const bgColor = background && background !== '00000000' ? `#${background}` : 'transparent';
     const textAnchor = center ? 'middle' : 'start';

@@ -12,7 +12,15 @@ const XML_ESCAPES = {
     "'": '&apos;',
 };
 
-const escapeXml = (value) => String(value).replace(/[&<>"']/g, (ch) => XML_ESCAPES[ch]);
+const escapeXml = (value) => Array.from(String(value))
+    .filter((ch) => {
+        const code = ch.codePointAt(0);
+        return code === 0x9 || code === 0xa || code === 0xd ||
+            (code >= 0x20 && code <= 0xd7ff) ||
+            (code >= 0xe000 && code <= 0xfffd) ||
+            (code >= 0x10000 && code <= 0x10ffff);
+    })
+    .map((ch) => XML_ESCAPES[ch] || ch).join('');
 
 const clamp01 = (value) => Math.min(1, Math.max(0, value)).toFixed(4);
 

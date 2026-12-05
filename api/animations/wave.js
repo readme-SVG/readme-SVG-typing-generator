@@ -1,7 +1,7 @@
 module.exports = (ctx) => {
     const { lines, commonStyle, intSize, lineDurS, repeat, center, intWidth, sequenceOpacity, lineY, escapeXml } = ctx;
     return lines.map((line, rowIndex) => {
-        const chars = line.split('');
+        const chars = Array.from(line);
         const charWidth = intSize * 0.62;
         const totalW = chars.length * charWidth;
         const startX = center ? (intWidth - totalW) / 2 : 20;
