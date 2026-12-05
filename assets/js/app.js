@@ -46,6 +46,9 @@ window.addEventListener('DOMContentLoaded', () => {
     highlightSelectedAnimation();
     refreshSelectedAnimationLabel();
 
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && document.getElementById('animModal').classList.contains('open')) closeAnimModal();
+    });
     update();
 });
 
@@ -92,10 +95,12 @@ function refreshSelectedAnimationLabel() {
 
 function openAnimModal() {
     document.getElementById('animModal').classList.add('open');
+    document.querySelector('.anim-close').focus();
 }
 
 function closeAnimModal() {
     document.getElementById('animModal').classList.remove('open');
+    document.getElementById('animPickerBtn').focus();
 }
 
 function onAnimModalBackdrop(event) {
@@ -194,6 +199,7 @@ function update() {
     // Refresh preview image
     const img = document.getElementById('previewImg');
     const loading = document.getElementById('previewLoading');
+    loading.textContent = 'Loading...';
     loading.classList.remove('hidden');
     img.style.display = 'none';
 
@@ -212,7 +218,8 @@ function update() {
     // Refresh output snippets
     const altText = 'SVG Animation';
     const md = `[![${altText}](${cleanUrl})](https://github.com/OstinUA)`;
-    const html = `<a href="https://github.com/OstinUA">\n  <img src="${cleanUrl}" alt="${altText}" />\n</a>`;
+    const htmlUrl = cleanUrl.replace(/&/g, '&amp;');
+    const html = `<a href="https://github.com/OstinUA">\n  <img src="${htmlUrl}" alt="${altText}" />\n</a>`;
 
     document.getElementById('code-md').textContent = md;
     document.getElementById('code-html').textContent = html;
@@ -260,12 +267,14 @@ function loadFromURL() {
     const p = new URLSearchParams(window.location.search);
     if (!p.has('lines')) return;
 
-    // URLSearchParams.get() already percent-decodes the value (and turns
-    // "+" into a space). Decoding a second time would throw URIError on
-    // legitimate lines containing a literal "%", so use the value as-is.
-    const lines = (p.get('lines') || '')
-        .split(';')
-        .join('\n');
+    // Split the encoded value before decoding so literal semicolons remain in a line.
+    const rawLines = window.location.search.slice(1).split('&')
+        .find(part => part.split('=')[0] === 'lines');
+    const lines = (rawLines ? rawLines.slice(rawLines.indexOf('=') + 1) : '')
+        .split(';').map(line => {
+            try { return decodeURIComponent(line.replace(/\+/g, ' ')); }
+            catch { return line; }
+        }).join('\n');
     document.getElementById('linesInput').value = lines;
 
     if (p.has('animation')) {
@@ -286,17 +295,27 @@ function loadFromURL() {
             document.getElementById('colorSwatch').style.background = '#' + h;
         }
     }
+    if (p.has('background')) {
+        const background = p.get('background');
+        if (/^[0-9a-fA-F]{6}$/.test(background)) {
+            document.getElementById('bgHex').value = background;
+            document.getElementById('bgPicker').value = '#' + background;
+            document.getElementById('bgSwatch').style.background = '#' + background;
+        } else if (/^[0-9a-fA-F]{8}$/.test(background) && background !== '00000000') {
+            document.getElementById('bgHex').value = background;
+        }
+    }
     if (p.has('size')) {
         document.getElementById('size').value = p.get('size');
-        document.getElementById('sizeVal').textContent = p.get('size') + 'px';
+        document.getElementById('sizeVal').textContent = document.getElementById('size').value + 'px';
     }
     if (p.has('duration')) {
         document.getElementById('duration').value = p.get('duration');
-        document.getElementById('durVal').textContent = p.get('duration') + 'ms';
+        document.getElementById('durVal').textContent = document.getElementById('duration').value + 'ms';
     }
     if (p.has('pause')) {
         document.getElementById('pause').value = p.get('pause');
-        document.getElementById('pauseVal').textContent = p.get('pause') + 'ms';
+        document.getElementById('pauseVal').textContent = document.getElementById('pause').value + 'ms';
     }
     if (p.has('width')) document.getElementById('width').value = p.get('width');
     if (p.has('height')) document.getElementById('height').value = p.get('height');
@@ -316,7 +335,7 @@ function loadFromURL() {
         if (p.has(param)) {
             const val = p.get(param);
             const group = document.querySelector(`.toggle-group[data-param="${param}"]`);
-            if (group) {
+            if (group && ['true', 'false'].includes(val)) {
                 group.querySelectorAll('.toggle-opt').forEach(o => {
                     o.classList.toggle('active', o.dataset.val === val);
                 });

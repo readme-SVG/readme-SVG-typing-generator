@@ -1,7 +1,7 @@
 module.exports = (ctx) => {
     const { lines, intSize, intWidth, intHeight, commonStyle, repeat, lineDurS, sequenceOpacity, escapeXml } = ctx;
     const source = lines.join(' ');
-    const pool = source.split('').concat(['0','1','#','@','!','$','%','^','&','*']);
+    const pool = Array.from(source).concat(['0','1','#','@','!','$','%','^','&','*']);
     const cols = Math.floor(intWidth / (intSize * 0.6));
 
     return lines.map((_, i) => {

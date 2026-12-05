@@ -4,9 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>⌨️ SVG Animation Generator</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&family=Roboto+Slab:wght@700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
@@ -14,7 +11,7 @@
 <!-- Header -->
 <header>
     <div class="logo">
-        <span>⌨️</span> SVG Animation Generator
+        <span class="logo-icon" aria-hidden="true">&lt;/&gt;</span> <span>SVG Animation Generator</span>
     </div>
     <nav>
         <a class="gh-btn" href="https://github.com/OstinUA" target="_blank" rel="noopener noreferrer">
@@ -27,6 +24,7 @@
 </header>
 
 <!-- Main -->
+<div class="page-intro"><div class="eyebrow">README TOOLS <span>/</span> GENERATOR</div><h1>SVG Animation Generator</h1><p>Create an animated introduction for your GitHub profile. Customize it below, then copy the generated code.</p></div>
 <main class="main">
 
     <!-- Left controls -->
@@ -53,7 +51,7 @@ Welcome to my profile</textarea>
 
         <!-- Options card -->
         <div class="card">
-            <div class="card-header">⚙ Options</div>
+            <div class="card-header">Options</div>
             <div class="card-body">
 
                 <!-- Font family field -->
@@ -142,40 +140,40 @@ Welcome to my profile</textarea>
                 <div class="field">
                     <label>Center horizontally</label>
                     <div class="toggle-group" data-param="center">
-                        <div class="toggle-opt active" data-val="false">Left</div>
-                        <div class="toggle-opt" data-val="true">Center</div>
+                        <button type="button" class="toggle-opt active" data-val="false">Left</button>
+                        <button type="button" class="toggle-opt" data-val="true">Center</button>
                     </div>
                 </div>
 
                 <div class="field">
                     <label>Vertical alignment</label>
                     <div class="toggle-group" data-param="vCenter">
-                        <div class="toggle-opt active" data-val="false">Top</div>
-                        <div class="toggle-opt" data-val="true">Middle</div>
+                        <button type="button" class="toggle-opt active" data-val="false">Top</button>
+                        <button type="button" class="toggle-opt" data-val="true">Middle</button>
                     </div>
                 </div>
 
                 <div class="field">
                     <label>Multiline mode</label>
                     <div class="toggle-group" data-param="multiline">
-                        <div class="toggle-opt active" data-val="false">Type on one line</div>
-                        <div class="toggle-opt" data-val="true">All lines visible</div>
+                        <button type="button" class="toggle-opt active" data-val="false">Type on one line</button>
+                        <button type="button" class="toggle-opt" data-val="true">All lines visible</button>
                     </div>
                 </div>
 
                 <div class="field">
                     <label>Repeat</label>
                     <div class="toggle-group" data-param="repeat">
-                        <div class="toggle-opt active" data-val="true">Loop</div>
-                        <div class="toggle-opt" data-val="false">Once</div>
+                        <button type="button" class="toggle-opt active" data-val="true">Loop</button>
+                        <button type="button" class="toggle-opt" data-val="false">Once</button>
                     </div>
                 </div>
 
                 <div class="field">
                     <label>Order</label>
                     <div class="toggle-group" data-param="random">
-                        <div class="toggle-opt active" data-val="false">Sequential</div>
-                        <div class="toggle-opt" data-val="true">Random</div>
+                        <button type="button" class="toggle-opt active" data-val="false">Sequential</button>
+                        <button type="button" class="toggle-opt" data-val="true">Random</button>
                     </div>
                 </div>
 
@@ -195,7 +193,7 @@ Welcome to my profile</textarea>
             <div class="card-body" style="padding:14px">
                 <div class="preview-wrap" id="previewWrap" style="min-height:80px">
                     <div class="preview-loading" id="previewLoading">Loading...</div>
-                    <img id="previewImg" src="" alt="Preview" style="display:none" />
+                    <img id="previewImg" alt="Preview" style="display:none" />
                 </div>
             </div>
         </div>
@@ -214,9 +212,9 @@ Welcome to my profile</textarea>
         <!-- Code output -->
         <div class="card">
             <div class="code-tabs">
-                <div class="code-tab active" onclick="switchTab(this,'md')">Markdown</div>
-                <div class="code-tab" onclick="switchTab(this,'html')">HTML</div>
-                <div class="code-tab" onclick="switchTab(this,'url')">URL only</div>
+                <button type="button" class="code-tab active" onclick="switchTab(this,'md')">Markdown</button>
+                <button type="button" class="code-tab" onclick="switchTab(this,'html')">HTML</button>
+                <button type="button" class="code-tab" onclick="switchTab(this,'url')">URL only</button>
             </div>
 
             <div class="code-pane active" id="tab-md">
